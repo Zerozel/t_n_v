@@ -1,7 +1,7 @@
 # Handoff: from this code to launch
 
 State: starter code. Only `core/` tests have ever run. The API and web app have never been installed or built, so expect errors.
-
+ 
 ## Path (do in order, commit after each)
 1. **Install.** Node 22, PostgreSQL 16. `cd core && npm test`; `cd ../api && npm install`; `cd ../web && npm install`. Commit the lockfiles.
 2. **Database.** Set `DATABASE_URL` to the owner user, then from `api/`: `npx prisma migrate deploy --schema ../prisma/schema.prisma`. Then run `scripts/app-role.sql`.
