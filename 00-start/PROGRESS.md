@@ -1,0 +1,34 @@
+# Progress log
+
+**Current stage:** 1 (awaiting approval)
+**Blockers:** schema and threat model approval; Q1–Q3 before Stage 7
+
+| Date | Stage | Done | Tests | Assumptions / blockers |
+|---|---|---|---|---|
+| 2026-12-30 | 0 | Owner approved; D1–D13 accepted | n/a | MVP = accommodation + payments + services without payments; new build; bedspaces included |
+| 2026-12-30 | 1 | Wrote SQL migration and threat model. Project scaffold NOT done | None run: no PostgreSQL | Hand-written SQL, untested. Prisma schema to be generated with db pull. Goods marketplace, homepage/PWA assumed after MVP |
+| 2027-01-01 | 1–2 | core/: access rules, refresh-token rotation, claim transitions, webhook signature and settlement rules | 6 of 6 pass (npm test in core/), in-memory only | No API, database, password hashing or UI yet. Migration still unrun. 30-min hold is a temporary value. Stages 1 and 2 not complete |
+| 2027-01-01 | 2–10 (partial) | api/: auth, listings, property draft, claim confirmation, booking and Paystack webhook, service list and request | Not built or run | Missing: web UI, MFA, email verification, uploads, room/price entry, claim submission, verification workflows, disputes, tenancy activation after payment |
+| 2027-01-01 | 2–4 (partial) | rooms and prices, property verification, student profile, claim submission, admin TOTP | See npm test in core/ (rules and TOTP only); API not built or run | Authority evidence and code-reuse blocking still missing |
+| 2027-01-01 | 5–6, 10 (partial) | booking activation, exit, claim disputes, provider onboarding; migration 0002 | 7 rule/TOTP tests; API not built or run | No renewals; landlord payout not handled (Q1) |
+| 2027-01-01 | 2–3 (partial) | private uploads, authority evidence now required to verify, email verification, password reset, TOTP replay block; migration 0003 | 7 rule/TOTP tests; API not built or run | Email provider not chosen; local disk storage; no malware scan |
+| 2027-01-01 | 12 (partial) | web/: rooms list and booking, sign-up, sign-in, account codes | Not built or run | Token refresh not wired; tokens in sessionStorage; landlord and admin screens pending |
+| 2027-01-01 | 9, 12 (partial) | landlord and admin screens, queue routes, token refresh | 7 rule/TOTP tests; API and web not built or run | No screens yet for student claims, disputes or service providers |
+| 2027-01-01 | 9–10, 12 (partial) | student claim and dispute, service directory and provider screens; admin category form | 7 rule/TOTP tests; API and web not built or run | Next: build and run. Outstanding: renewals, refunds, payouts, commission, portfolio, reports, Stage 13 review |
+| 2027-01-01 | 13 (partial) | reconciliation and cleanup job, health check, error mapping, proxy rate-limit fix, admin problem queues, backup script, CI for core, OPERATIONS.md | 7 rule/TOTP tests; API and web not built or run | See OPERATIONS.md before launch |
+| 2027-01-01 | 7, 9 (partial) | admin fee settings, service charge on bookings, two-admin disputes, approval with written reason; migration 0004 | Core tests only; API and web not built or run | Fees start at zero. Agent attribution and renewals not built. Ledger does not yet separate fees from rent; no Paystack split yet |
+| 2027-01-01 | 5, 7 (partial) | instalments with 14-day deadline and full-payer priority, one-year renewals with service charge; migration 0005 | Core tests only; API and web not built or run | Assumed rent is per year; renewals full payment only; moving a displaced student and refunds are manual; no Paystack split yet |
+| 2027-01-01 | 7, 10 (partial) | Paystack subaccount split for full payments, payout queue for held money, provider documents required before submission; migration 0006 | Core tests only; API and web not built or run | Check Paystack subaccount fields against current docs; Nexa bears Paystack fees on split payments; late or clashing split payments reach the landlord and must be recovered |
+| 2027-01-01 | 10 (partial) | service request status flow and screen, service disputes in admin queue, sign-out | Core tests only; API and web not built or run | Provider contact is email only |
+| 2027-01-01 | 9 (partial) | test that part payments are never split; property editing, prices, room status; user suspend and roles; first super admin script | Core tests only; API and web not built or run | Role removal and admin property suspension still missing |
+| 2027-01-01 | 3–4, 6 (partial) | resumable admin onboarding with bulk rooms, photos, documents, visit, publish; area and price search; migration 0007 | Core tests only; API and web not built or run | Publishing now goes only through onboarding; room detail page still missing |
+| 2027-01-01 | 2 | fixed: admins lost admin access after 15 minutes because refresh dropped the login-code check | Not run | Admin sessions end after 12 hours without a refresh |
+| 2027-01-01 | 6, 8, 9 (partial) | room page, agent assignment, fee and payout queue, role removal, house suspension, activity log; migration 0008 | Core tests only; API and web not built or run | Agents have no earnings screen yet (API only) |
+| 2027-01-01 | 8 (partial) | agent registration, approval, ID, share links, ID asked at payment, agent screen; migration 0009 replaces house assignment | Core tests only; API and web not built or run | |
+| 2027-01-01 | 5 (partial) | admins record existing tenants during onboarding; beds with unconfirmed recorded tenants are not offered; agreed rent saved as tenancy period | Core tests only; API and web not built or run | Tenant needs an email; second admin confirms |
+| 2027-01-01 | 7, 9 (partial) | receipts, cancellation, refund records with ledger entry, moving a part-payer; migration 0010 | Core tests only; API and web not built or run | Refunds are sent outside the app and recorded after |
+| 2027-01-01 | 10 (partial) | portfolio, profile edit, service search, reporting and admin resolution; migration 0011 | Core tests only; API and web not built or run | |
+| 2027-01-01 | 5–6, 9, 11 (partial) | evidence, landlord acknowledgement, visits, facilities, managers, totals, email notices; migration 0012; HANDOFF.md | Core tests only; API and web never installed or built | Follow HANDOFF.md |
+| 2027-01-01 | 10, 12 (partial) | home page, rooms moved to /rooms, shorter menu, starter service categories (migration 0013) | Syntax check and core tests pass; API and web not built or run | Categories chosen by the builder; admin can add more |
+| 2027-01-01 | 12 (partial) | rooms and services shown on the home page without sign-in; sign-in returns visitors to their room | Syntax check passes; API and web not built or run | |
+| 2027-01-01 | Rewards | promotion pool, submissions, review, rewards wallet, bank check, withdrawals, admin tabs; migration 0014 | Core tests and syntax check; API and web not built or run | Manual transfers; one reward per new lodge, one per user per listed lodge; video optional |

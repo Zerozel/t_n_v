@@ -1,0 +1,5 @@
+{ "name": "@nexa/api", "private": true, "type": "module",
+  "scripts": { "build": "tsc", "start": "node --env-file=.env dist/api/src/main.js" },
+  "dependencies": { "@nestjs/common": "^11", "@nestjs/core": "^11", "@nestjs/platform-express": "^11", "@nestjs/throttler": "^6",
+    "@prisma/client": "^6", "argon2": "^0.41", "jsonwebtoken": "^9", "reflect-metadata": "^0.2", "rxjs": "^7" },
+  "devDependencies": { "typescript": "^5.8", "prisma": "^6", "@types/node": "^22", "@types/jsonwebtoken": "^9", "@types/express": "^5", "@types/multer": "^2" } }

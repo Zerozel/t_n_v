@@ -1,0 +1,1 @@
+INSERT INTO service_categories (name) VALUES ('Laundry'),('Cleaning'),('Food and catering'),('Hair and beauty'),('Repairs'),('Tailoring'),('Printing and design'),('Tutoring'),('Moving and delivery'),('Phone and laptop repair') ON CONFLICT (name) DO NOTHING;
